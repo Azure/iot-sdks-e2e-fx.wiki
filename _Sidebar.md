@@ -15,6 +15,7 @@
 * [Edge Test Plan](/Azure/iot-sdks-e2e-fx/wiki/reference-edge-test-plan)
 * [Framework Definitions](/Azure/iot-sdks-e2e-fx/wiki/reference-framework-definitions)
 * [Framework Definitions Visualized](/Azure/iot-sdks-e2e-fx/wiki/reference-framework-definitions-visualized)
+* [Framework Top Level Picture](/Azure/iot-sdks-e2e-fx/wiki/Reference-Framework-Top-Level-Picture)
 * [Hacks](/Azure/iot-sdks-e2e-fx/wiki/reference-hacks)
 * [Language Independent Tests](/Azure/iot-sdks-e2e-fx/wiki/reference-language-independent-tests)
 
@@ -24,6 +25,6 @@
 * [Remote Debug Setup](/Azure/iot-sdks-e2e-fx/wiki/usage-remote-debug-setup)
 * [Running Your First Test Suite](/Azure/iot-sdks-e2e-fx/wiki/usage-running-your-first-test-suite)
 * [Troubleshooting](/Azure/iot-sdks-e2e-fx/wiki/usage-troubleshooting)
-* [Using Pycharm](/Azure/iot-sdks-e2e-fx/wiki/usage-using-pycharm)
 * [Walkthroughs](/Azure/iot-sdks-e2e-fx/wiki/usage-walkthroughs)
-* [What's the Deal With](/Azure/iot-sdks-e2e-fx/wiki/usage-language-independent-tests)
+* [What's the Deal With](/Azure/iot-sdks-e2e-fx/wiki/usage-whats-the-deal-with)
+* [Using Pycharm](/Azure/iot-sdks-e2e-fx/wiki/usage-using-pycharm)
