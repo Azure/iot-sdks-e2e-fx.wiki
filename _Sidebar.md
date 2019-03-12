@@ -1,5 +1,5 @@
 - [Home](/Azure/iot-sdks-e2e-fx/wiki)
-- [Home](/Azure/iot-sdks-e2e-fx/wiki/csharp-remote-debug-visual-studio)
-- [Home](/Azure/iot-sdks-e2e-fx/wiki/csharp-remote-debug-vscode)
+- [Home](/Azure/iot-sdks-e2e-fx/wiki/csharp/remote-debug-visual-studio)
+- [Home](/Azure/iot-sdks-e2e-fx/wiki/csharp/remote-debug-vscode)
 - [Home](/Azure/iot-sdks-e2e-fx/wiki)
 - [Home](/Azure/iot-sdks-e2e-fx/wiki)
