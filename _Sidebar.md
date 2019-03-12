@@ -18,6 +18,7 @@
     * [Troubleshooting](/Azure/iot-sdks-e2e-fx/wiki/usage-troubleshooting.md)
     * [Using Pycharm](/Azure/iot-sdks-e2e-fx/wiki/usage-using-pycharm.md)
     * [Walkthroughs](/Azure/iot-sdks-e2e-fx/wiki/usage-walkthroughs.md)
-    * [What's the Deal With](/Azure/iot-sdks-e2e-fx/wiki/usage-whats-the-deal-with.md)
+    * [What's the Deal With](/Azure/iot-sdks-e2e-fx/wiki/Language-Independent-Tests.md)
 
     https://github.com/Azure/iot-sdks-e2e-fx/wiki/usage/troubleshooting.md
+    
