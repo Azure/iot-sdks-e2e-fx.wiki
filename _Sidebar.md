@@ -1,1 +1,1 @@
-- [Home](/)
+- [Home](/Azure/iot-sdks-e2e-fx/wiki)
