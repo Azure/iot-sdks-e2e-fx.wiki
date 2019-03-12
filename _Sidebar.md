@@ -14,7 +14,7 @@
 * Usage
     * [Linux Test VM Setup](/Azure/iot-sdks-e2e-fx/wiki/usage-linux-test-vm-setup)
     * [Remote Debug Setup](/Azure/iot-sdks-e2e-fx/wiki/usage-remote-debug-setup)
-    * Running Your First Test Suite
+    * [Running Your First Test Suite](Azure/iot-sdks-e2e-fx/wiki/usage-running-your-first-test-suite)
     * [Troubleshooting](/Azure/iot-sdks-e2e-fx/wiki/usage-troubleshooting)
     * [Using Pycharm](/Azure/iot-sdks-e2e-fx/wiki/usage-using-pycharm)
     * [Walkthroughs](/Azure/iot-sdks-e2e-fx/wiki/usage-walkthroughs)
