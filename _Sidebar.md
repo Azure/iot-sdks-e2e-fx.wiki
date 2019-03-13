@@ -3,7 +3,7 @@
 ### CSharp
 
 * [Remote Debug Visual Studio](/Azure/iot-sdks-e2e-fx/wiki/csharp-remote-debug-visual-studio)
-* [Remote Debug VS Code](/Azure/iot-sdks-e2e-fx/wiki/csharp-remote-debug-vs-code)
+* [Remote Debug VS Code](/Azure/iot-sdks-e2e-fx/wiki/csharp-remote-debug-vscode)
 
 ### Fault Injection
 
