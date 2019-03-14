@@ -31,12 +31,67 @@ The fact that friendMod is an Edge module, and also a leaf device and an impleme
 
 ## Test Environments
 
+Edge Tests are currently being run only under AMD64 Linux (16.04) with the folloviwing Docker containers.  Base container choices are somewhat arbitrary.
+
+| SDK | Docker Base Image Name | OS | Language Variant |
+| -- | -- | -- | -- |
+| C | ubuntu:18.04 | Ubuntu 18.04 | GCC |
+| CSharp | microsoft/dotnet:2.2-sdk | Debian Stretch (v9) | .net core 2.2 |
+| Java | maven:3.3-jdk-8 | Debian Jesie (v8) | JDK-8 |
+| Node | node:6-slim | Debian Stretch (v9)| Node 6.17 |
+| Python | ubuntu:18.04 | Ubuntu 18.04 | GCC + Python 3.6 |
+| Python-preview |  python:3.6 | Debian Stretch (v9) | Python 3.6.8 |
+
 ## Test Suites (or "the matrix of suites")
+
+Tests for the Module Client SDK are run using both EdgeHub and IoTHub as destinations with 4 different transports (AMQP, AMQP-WS, MQTT, MQTT-WS).  This leads us to 8 different suites:
+* edgehub_module_amqp
+* edgehub_module_amqp_ws
+* edgehub_module_mqtt
+* edgehub_module_mqtt_ws
+* iothub_module_amqp
+* iothub_module_amqp_ws
+* iothub_module_mqtt
+* iothub_module_mqtt_ws
+
 
 ## Test Cases
 
+| edgehub | iothub | edghub fi | test name |
+| - | - | - | - |
+| X | X | X | test_module_client_connect_disconnect |
+| X | X | X | test_module_client_connect_enable_twin_disconnect |
+| X | X | X | test_module_client_connect_enable_methods_disconnect |
+| X | - | X | test_module_client_connect_enable_input_messages_disconnect |
+| X | X | - | test_registry_client_connect_disconnect |
+| X | X | - | test_service_client_connect_disconnect |
+| X | X | - | test_device_client_connect_disconnect |
+| X | X | X | test_device_client_connect_enable_methods_disconnect |
+| X | - | X | test_device_method_from_service_to_leaf_device |
+| X | - | X | test_device_method_from_module_to_leaf_device |
+| X | - | - | test_module_input_output_loopback |
+| X | X | X | test_module_method_call_invoked_from_service |
+| X | - | X | test_module_method_from_test_to_friend |
+| X | - | X | test_module_method_from_friend_to_test |
+| X | - | X | test_module_output_routed_upstream |
+| X | X | X | test_module_send_event_to_iothub |
+| X | - | X | test_module_to_friend_routing |
+| X | - | X | test_friend_to_module_routing |
+| X | - | - | test_module_test_to_friend_and_back |
+| X | X | X | test_service_can_set_desired_properties_and_module_can_retrieve_them |
+| X | X | X | test_service_can_set_multiple_desired_property_patches_and_module_can_retrieve_them_as_events |
+| X | X | X | test_module_can_set_reported_properties_and_service_can_retrieve_them |
+
 ## Current Exclusions
 
-## Current Pass Rates
+With the exception of Node, we don't test any leaf device functionality
 
+All SDKs run all suites, with two exceptions:
+1. C and Python don't run edgehub_module_amqp and edgehub_module_amqpws
+2. python-preview only runs edgehub_module_mqtt and iothub_module_amqtt
 
+Several tests are also skipped:
+* C AMQP currently skips all tests that send output events or receive input messages.
+* C MQTTWS currently skips all tests that receive input messages
+* C, when using a connection string instead of the environment, skips any tests that invoke methods
+* Java skips all twin tests.
