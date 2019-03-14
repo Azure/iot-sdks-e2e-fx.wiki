@@ -33,7 +33,7 @@ In this step, we take the host name, port, and SSH key that we got in Step 1 and
 * `Authentication type`: `Private Key`
 * `Private key file`: The private key file for your container (from step 1)
 
-![vs-rd-01.png](./remotedebug-assets/vs-rd-01.png)
+![vs-rd-01.png](assets/remotedebug-assets/vs-rd-01.png)
 
 **`If you see an error titled `Downloading and updating headers for IntelliSense`**: Hit `Close`.  It's OK to ignore this.
 
@@ -42,10 +42,10 @@ In this step, we take the host name, port, and SSH key that we got in Step 1 and
 1. In Visual Studio, select `Debug`->`Attach to Process`
 2. In the `Attach to Process` dialog, select `Connection Type` = `SSH`
 3. In the `Connection target` dropdown, select the SSH connection you created in Step 2
-![vs-rd-02.png](./remotedebug-assets/vs-rd-02.png)
+![vs-rd-02.png](assets/remotedebug-assets/vs-rd-02.png)
 4. Select the process with ID = 1 and click "Attach"
 5. In the `Select Code Type` dialog, select `Native (GDB)` for C or `Managed (.Net Core for Unix)` for C#
-![vs-rd-02.png](./remotedebug-assets/vs-rd-02.png)
+![vs-rd-02.png](assets/remotedebug-assets/vs-rd-02.png)
 6. You should see output in the Debug pane if you're successful.
 7. Break into the debugger.
     1. If it asks you to find source, find the file (probably `/wrapper/Program.cs`) in the source that you downloaded in step 1.
