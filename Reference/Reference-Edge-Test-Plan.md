@@ -4,9 +4,9 @@ This document is an outline of the specific test scenarios we are covering with 
 
 ## Related documents
 
-* For a big-picture of the Horton test framework, look [here](.\framework_top_level_picture.md)
-* Some definitions useful in understanding the Horton framework are outlined [here](.\framework_definitions.md)
-* Examples and visualizations for understanding the definitions are provided [here](.\framework_definitions_visualized.md)
+* For a big-picture of the Horton test framework, look [here](.\Reference-Framework-Top-Level-Picture.md)
+* Some definitions useful in understanding the Horton framework are outlined [here](.\Reference-Framework-Definitions.md)
+* Examples and visualizations for understanding the definitions are provided [here](.\\Reference-Framework-Definitions-Visualized.md)
 
 ## Definitions
 
