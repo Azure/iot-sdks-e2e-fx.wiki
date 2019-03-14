@@ -4,9 +4,9 @@ This document is an outline of the specific test scenarios we are covering with 
 
 ## Related documents
 
-* For a big-picture of the Horton test framework, look [here](./Reference-Framework-Top-Level-Picture.md)
-* Some definitions useful in understanding the Horton framework are outlined [here](./Reference-Framework-Definitions.md)
-* Examples and visualizations for understanding the definitions are provided [here](./Reference-Framework-Definitions-Visualized.md)
+* For a big-picture of the Horton test framework, look [here](/Azure/iot-sdks-e2e-fx/wiki/reference-framework-top-level-picture)
+* Some definitions useful in understanding the Horton framework are outlined [here](/Azure/iot-sdks-e2e-fx/wiki/reference-framework-definitions)
+* Examples and visualizations for understanding the definitions are provided [here](/Azure/iot-sdks-e2e-fx/wiki/reference-framework-definitions-visualized)
 
 ## Definitions
 

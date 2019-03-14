@@ -15,7 +15,7 @@
 * [Edge Test Plan](/Azure/iot-sdks-e2e-fx/wiki/reference-edge-test-plan)
 * [Framework Definitions](/Azure/iot-sdks-e2e-fx/wiki/reference-framework-definitions)
 * [Framework Definitions Visualized](/Azure/iot-sdks-e2e-fx/wiki/reference-framework-definitions-visualized)
-* [Framework Top Level Picture](/Azure/iot-sdks-e2e-fx/wiki/Reference-Framework-Top-Level-Picture)
+* [Framework Top Level Picture](/Azure/iot-sdks-e2e-fx/wiki/reference-framework-top-level-picture)
 * [Hacks](/Azure/iot-sdks-e2e-fx/wiki/reference-hacks)
 * [Language Independent Tests](/Azure/iot-sdks-e2e-fx/wiki/reference-language-independent-tests)
 
