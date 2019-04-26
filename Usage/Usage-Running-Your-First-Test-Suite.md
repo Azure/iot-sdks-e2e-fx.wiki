@@ -161,11 +161,11 @@ bertk@bertk-test-vm:~/repos/e2e-fx$
 
 *What this accomplishes*: Now that we have the test module deployed and the environment set, we can run the tests.  The fact that we're testing the node.js SDK is specified twice: once by the fact that we have the node.js image deployed, and once by the use of the --node_wrapper parameter.
 
-*Command to run* (from `test-runner` directory): `pytest --node-wrapper --scenario=edgehub_module_client`
+*Command to run* (from `test-runner` directory): `pytest --node-wrapper --scenario=edgehub_module`
 
 *Example output*:
 ```
-bertk@bertk-test-vm:~/repos/e2e-fx/test-runner$ pytest --node-wrapper --scenario=edgehub_module_client
+bertk@bertk-test-vm:~/repos/e2e-fx/test-runner$ pytest --node-wrapper --scenario=edgehub_module
 ======================================================= test session starts ========================================================
 platform linux -- Python 3.6.7, pytest-3.8.2, py-1.8.0, pluggy-0.9.0 -- /usr/bin/python3
 cachedir: .pytest_cache
