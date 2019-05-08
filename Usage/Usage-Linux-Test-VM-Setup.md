@@ -102,5 +102,5 @@ The scripts available on the VM will allow you to run individual test suites (e.
 
 ## Where to go next.
 
-After this, you should [run a simple test to verify your installation](./running_your_first_test_suite.md)
+After this, you should [run a simple test to verify your installation](./usage-running_your_first_test_suite.md)
 
