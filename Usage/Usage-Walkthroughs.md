@@ -21,7 +21,7 @@ If you want to run a private build of the edgeHub and edgeAgent containers, you 
 
 Also, set `IOTHUB_E2E_CONNECTION_STRING` to the IotHub instance you want to use for your tests.
 
-### Step 2: run iot-sdks-e2e-fx/scripts/setup_ubuntu.sh
+### Step 2: run iot-sdks-e2e-fx/scripts/setup/setup-ubuntu.sh
 
 You need to run this script even if you're already running IoTEdge.  This script was written so it can be called multiple times without causing damage.
 

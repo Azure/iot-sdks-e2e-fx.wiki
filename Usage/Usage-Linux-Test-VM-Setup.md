@@ -60,11 +60,11 @@ __IMPORTANT: replace the \<REDACTED\> values with actual values__
 
 After editing .bashrc, restart your bash session
 
-## Step 4: Use `setup-ubuntu.sh` to install pre-requisites for running tests
+## Step 4: Use `nubuntu.sh` to install pre-requisites for running tests
 
 ```
 bertk@bertk-test-vm:~$ cd repos/e2e-fx/
-bertk@bertk-test-vm:~/repos/e2e-fx$ scripts/setup-ubuntu.sh
+bertk@bertk-test-vm:~/repos/e2e-fx$ scripts/setup/setup-ubuntu.sh
 ----------------------------------------------------------
 installing python 3.6
 ----------------------------------------------------------
@@ -88,7 +88,7 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 d7313d09359f        registry:2          "/entrypoint.sh /etc…"   56 seconds ago      Up 51 seconds       0.0.0.0:5000->5000/tcp   registry
 ```
 
-**IMPORTANT: `setup_ubuntu.sh` installs the `Moby` engine if the `docker` executable is not found.  Do not attempt to install `Moby` and `Docker` side-by-side.  This will cause configuration problems that are difficult to undo.  For the purposes of this framework, `Moby` and `Docker` are synonymous**
+**IMPORTANT: `setup-ubuntu.sh` installs the `Moby` engine if the `docker` executable is not found.  Do not attempt to install `Moby` and `Docker` side-by-side.  This will cause configuration problems that are difficult to undo.  For the purposes of this framework, `Moby` and `Docker` are synonymous**
 
 ## What have you accomplished and why is it important?
 

@@ -7,7 +7,7 @@
 **Sample Error:**
 
 ```
-foo@foo-Virtual-Machine:~/GitRepos/iot-sdks-e2e-fx/scripts$ ./setup-ubuntu.sh
+foo@foo-Virtual-Machine:~/GitRepos/iot-sdks-e2e-fx/scripts/setup$ ./setup-ubuntu.sh
 ----------------------------------------------------------
 installing python 3.6
 ----------------------------------------------------------
@@ -126,7 +126,7 @@ for variable in os.environ:
 
 ```
 
-Be sure you have run `./set-environment.sh` and `./set-ubuntu.sh` if you are running Ubuntu.
+Be sure you have run `eval $(scripts/get-environment.sh)` and `scripts/setup/setup-ubuntu.sh` if you are running Ubuntu.
 
 ## Selecting a specific version of C SDK from Azure Pipelines for Local Debugging
 
