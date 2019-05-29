@@ -63,18 +63,10 @@ When tests are run against EdgeHub, the following happens:
 
 There is one other sceanrio that we can run, which is testing code through edgeHub, but outside of an IoTEdge container.  This is used primarily for debugging.  In this case, we connect with a connection string that includes the `GatewayHostName` value, and a CA certificate which was manually extracted from the edge environment.  This functionality is enabled when we pass the `--local` option on the `pytest` command line.
 
-## Different ways to configure and run the tests
+## Configuring and running the tests
 
-The first way to run tests is using the scripts in the `iot-sdks-e2e-fx/scripts` folder.  These scripts give you some power surrounding the actual test run.
-1) They can take a set of build parameters (language, repo, base branch, and commit/pull request ID) and create a module container that is running that code.
-2) They can automatically deploy whatever containers you want to test against (a known-good container for each language, or a privately built container)
-3) They can provide a set of clear container logs, as text files, that begin when the test starts and end when the test ends.  They can also log the `pytest` output and provide result files in `JUnit`-compatible XML format.
-4) They can run all 6 scenarios (above) in series and provide 6 sets of output files (logs and result files) cleanly organized by scenario name.
-5) They can provide a cleaner execution environment by restarting `iotedged` at the beginning of a test run (before the set of 6 starts) and by restarting the modules at the beginning of each scenario.
-6) They _must_ be run from a `bash` prompt on the same machine that hosts your IoTEdge instance.
-
-The second way to run tests is to call pytest manually inside the `iot-sdks-e2e-fx/test-runner` folder.
-1) This assumes that your test container has already been build and deployed.
+The best way to run tests is to call pytest manually inside the `iot-sdks-e2e-fx/test-runner` folder.
+1) This assumes that your test container has already been built and deployed.
 2) It does not provide log files in any clean format and does not produce `JUnit` results
 3) It only runs a single scenario
 4) It is able to run a subset of tests
@@ -148,34 +140,7 @@ An aside: If something goes wrong, you can see what is happening by looking at t
 
 The line "29 passed" is the important information.  The Exception that happens after the run is complete can be ignored.
 
-## Walkthrough #2: Running a full set of E2E tests (all six scenarios) using a custom container
-
-This walkthrough is the most simple.  It uses the toplevel Jenkins (actually VSTS) script to build a container and run all tests against it.
-
-To run this, call `iot-sdks-e2e-fx/scripts/ci-e2e-toplevel.sh` and pass your build parameters.  You can call this script with no parameters for usage instructions.  One of the benefits of his script is that it will build, deploy, wait for deployment, and run all scenarios without any interaction.
-
-```
-bertk@bertk-edge-ga-6:~/repos/iot-sdks-e2e-fx/scripts$ ./ci-e2e-toplevel.sh --language node --repo Azure/azure-iot-sdk-node --commit master
-```
-
-In this example, my run using MQTT against edgeHub failed.  To find the logs for the failure, I can look in the `iot-sdks-e2e-fx/results/edgehub-node-mqtt` folder.
-
-Once you run this step, you can run `docker ps` or `iotedge list` to see that you're using your private container.  If you want to continue with this container, you can run pytest manually or run whatever tools you want.
-
-In this example, `friendmod` is using `bertkcontainers.azurecr.io/edge-e2e-node6` which is an LKG container, and nodeMod is using `localhost:5000/node-test-image:latest`.  `localhost:5000` is the private repository that is running inside the docker container named `repository` and `node-test-image` is the name of the image that was built as part of the `ci-e2e-toplevel.sh` script.
-
-(The `bertkcontainers` container repository should be moved and/or renamed, but that's a different story)
-
-```
-bertk@bertk-edge-ga-6:~/repos/internals$ iotedge list
-NAME             STATUS           DESCRIPTION      CONFIG
-edgeHub          running          Up 18 hours      mcr.microsoft.com/azureiotedge-hub:1.0
-friendMod        running          Up 18 hours      bertkcontainers.azurecr.io/edge-e2e-node6
-nodeMod          running          Up 18 hours      localhost:5000/node-test-image:latest
-edgeAgent        running          Up 18 hours      mcr.microsoft.com/azureiotedge-agent:1.0
-```
-
-## Walkthrough #3: Running a single test case inside a container
+## Walkthrough #2: Running a single test case inside a container
 
 Running a single test inside of a container is just as easy as running an entire scenario and very similar to Walkthrough #1 above.  Once your container is deployed (either LKG, like Walkthrough #1, or custom built, like Walkthrough #2), you just need to pass the filename for the test case and possibly the name of the test case along with the pytest command line.
 
