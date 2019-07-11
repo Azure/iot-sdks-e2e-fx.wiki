@@ -54,7 +54,7 @@ new edgeHub device created with device_id=foo-Virtual-Machine_foo_259
 Operating with device foo-Virtual-Machine_foo_13363547 on on hub foohub.azure-devices.net
 
 Deploying the following containers:
-    friend: iotsdke2e.azurecr.io/edge-e2e-node6
+    friend: <REDACTED>/default-friend-module
 Traceback (most recent call last):
   File "./../test-runner/deploy_test_containers.py", line 60, in <module>
     hub = useExistingHubInstance(service_connection_string, edge_hub_device_id)
@@ -105,7 +105,7 @@ If you see some error like the following...
 
 ```
 [WARN] - Could not create module nodeMod
-[WARN] -         caused by: No such image: iotfoocontainers.azurecr.io/edge-e2e-node6:latest
+[WARN] -         caused by: No such image: iotfoocontainers.azurecr.io/default-friend-module:latest
 ```
 
 ... then check the environment variables you are using for your container registry. Likely it is not pointing to a valid container registry, or the container image is just not there.
@@ -144,11 +144,11 @@ We login to the docker registry so we can pull from the command line -- this way
 
 Then we pull the image to get it into our local image cache
 
-`docker pull iotsdke2e.azurecr.io/c-e2e:vsts-8948`
+`docker pull $IOTHUB_E2E_REPO_ADDRESS/c-e2e-v3:vsts-8948`
 
 Then, to get it running, we deploy it
 
-`scripts/deploy-test-containers.sh --friend --c iotsdke2e.azurecr.io/c-e2e:vsts-8948`
+`scripts/deploy-test-containers.sh --friend --c $IOTHUB_E2E_REPO_ADDRESS/c-e2e-v3:vsts-8948`
 
 If that works, `docker ps` or `iotedge list` should show the cMod container existing "since a few secodns ago" or something similar.
 

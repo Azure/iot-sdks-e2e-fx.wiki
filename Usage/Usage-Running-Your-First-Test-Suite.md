@@ -28,12 +28,12 @@ bertk@bertk-test-vm:~$
 
 *What this accomplishes*: This pulls a known-good image with the Node.js sdk.  This known-good image is used by Horton as the friendModule image (which provides helper functions for testing the SDK), and, later on, we're also going to use this image as the module-under-test.  Having the same Node.JS module for the  test module and also for the friend module means that test cases which use module-to-module communication will talk between one node.js module (the test module) and a different node.js module (the friend module).
 
-*Command to run*: `docker pull $IOTHUB_E2E_REPO_ADDRESS/edge-e2e-node6:latest`
+*Command to run*: `docker pull $IOTHUB_E2E_REPO_ADDRESS/default-friend-module:latest`
 
 *Example output*:
 ```
-bertk@bertk-test-vm:~$ docker pull $IOTHUB_E2E_REPO_ADDRESS/edge-e2e-node6:latest
-latest: Pulling from edge-e2e-node6
+bertk@bertk-test-vm:~$ docker pull $IOTHUB_E2E_REPO_ADDRESS/default-friend-module:latest
+latest: Pulling from default-friend-module
 a5a6f2f73cd8: Pull complete
 6fd77ab8da06: Pull complete
 807d721c52c2: Pull complete
@@ -51,8 +51,8 @@ ec18f2a5ecac: Pull complete
 5e7accbc2e38: Pull complete
 c366cca0a4d5: Pull complete
 Digest: sha256:a04aefe984c18f4636d3a53f74d33b6c9d7937b568ed34d34b66a04148662e8f
-Status: Downloaded newer image for <REDACTED>/edge-e2e-node6:latest
-<REDACTED>/edge-e2e-node6:latest
+Status: Downloaded newer image for <REDACTED>/default-friend-module:latest
+<REDACTED>/default-friend-module:latest
 bertk@bertk-test-vm:~$
 ```
 
@@ -78,7 +78,7 @@ new edgeHub device created with device_id=bertk-test-vm_bertk_76547905
 Operating with device bertk-test-vm_bertk_76547905 on on hub bertk-edge.azure-devices.net
 
 Deploying the following containers:
-    friend: <REDACTED>/edge-e2e-node6:latest
+    friend: <REDACTED>/default-friend-module:latest
 restarting iotedge
 iotedge restart complete
 bertk@bertk-test-vm:~/repos/e2e-fx$
@@ -96,7 +96,7 @@ It may take a while for the deployment to happen.  If you run this command and s
 bertk@bertk-test-vm:~/repos/e2e-fx$ docker ps
 CONTAINER ID        IMAGE                                        COMMAND                   CREATED             STATUS              PORTS                                                                  NAMES
 9bf9f9f3baf4        mcr.microsoft.com/azureiotedge-hub:1.0.6     "/bin/sh -c 'echo \"$…"   2 minutes ago       Up 2 minutes        0.0.0.0:443->443/tcp, 0.0.0.0:5671->5671/tcp, 0.0.0.0:8883->8883/tcp   edgeHub
-ba2e760f0c11        <REDACTED>?/edge-e2e-node6:latest            "/usr/local/bin/node…"    2 minutes ago       Up 2 minutes        9229/tcp, 0.0.0.0:8099->8080/tcp                                       friendMod
+ba2e760f0c11        <REDACTED>/default-friend-module:latest      "/usr/local/bin/node…"    2 minutes ago       Up 2 minutes        9229/tcp, 0.0.0.0:8099->8080/tcp                                       friendMod
 28e7ebcce3a0        mcr.microsoft.com/azureiotedge-agent:1.0.6   "/bin/sh -c 'echo \"$…"   2 minutes ago       Up 2 minutes                                                                               edgeAgent
 d7313d09359f        registry:2                                   "/entrypoint.sh /etc…"    41 minutes ago      Up 41 minutes       0.0.0.0:5000->5000/tcp                                                 registry
 bertk@bertk-test-vm:~/repos/e2e-fx$
@@ -106,16 +106,16 @@ bertk@bertk-test-vm:~/repos/e2e-fx$
 
 *What this accomplishes*: This script deploys a specific container that we can use for testing.  The `create_new_edgehub_device.sh` script above deployed some containers that are required for all tests, but it did not deploy the container that we're testing.
 
-*Command to run*: `scripts/deploy-test-containers.sh --node $IOTHUB_E2E_REPO_ADDRESS/edge-e2e-node6:latest`
+*Command to run*: `scripts/deploy-test-containers.sh --node $IOTHUB_E2E_REPO_ADDRESS/node-e2e-v3:latest`
 
 *Example output*:
 ```
-bertk@bertk-test-vm:~/repos/e2e-fx$ scripts/deploy-test-containers.sh --node $IOTHUB_E2E_REPO_ADDRESS/edge-e2e-node6:latest
+bertk@bertk-test-vm:~/repos/e2e-fx$ scripts/deploy-test-containers.sh --node $IOTHUB_E2E_REPO_ADDRESS/node-e2e-v3:latest
 Operating with device bertk-test-vm_bertk_76547905 on on hub bertk-edge.azure-devices.net
 
 Deploying the following containers:
-      node: <REDACTED>/edge-e2e-node6:latest
-    friend: <REDACTED>/edge-e2e-node6:latest
+      node: <REDACTED>/node-e2e-v3:latest
+    friend: <REDACTED>/default-friend-module:latest
 bertk@bertk-test-vm:~/repos/e2e-fx$
 ```
 
@@ -129,9 +129,9 @@ Example output:
 ```
 bertk@bertk-test-vm:~/repos/e2e-fx$ docker ps
 CONTAINER ID        IMAGE                                        COMMAND                   CREATED             STATUS              PORTS                                                                  NAMES
-a0a8f989cb7f        <REDACTED>/edge-e2e-node6:latest             "/usr/local/bin/node…"    2 hours ago         Up 2 hours          0.0.0.0:8080->8080/tcp, 9229/tcp                                       nodeMod
+a0a8f989cb7f        <REDACTED>/node-e2e-v3:latest                "/usr/local/bin/node…"    2 hours ago         Up 2 hours          0.0.0.0:8080->8080/tcp, 9229/tcp                                       nodeMod
 9bf9f9f3baf4        mcr.microsoft.com/azureiotedge-hub:1.0.6     "/bin/sh -c 'echo \"$…"   2 hours ago         Up 2 hours          0.0.0.0:443->443/tcp, 0.0.0.0:5671->5671/tcp, 0.0.0.0:8883->8883/tcp   edgeHub
-ba2e760f0c11        <REDACTED>/edge-e2e-node6:latest             "/usr/local/bin/node…"    2 hours ago         Up 2 hours          9229/tcp, 0.0.0.0:8099->8080/tcp                                       friendMod
+ba2e760f0c11        <REDACTED>/default-friend-module:latest      "/usr/local/bin/node…"    2 hours ago         Up 2 hours          9229/tcp, 0.0.0.0:8099->8080/tcp                                       friendMod
 28e7ebcce3a0        mcr.microsoft.com/azureiotedge-agent:1.0.6   "/bin/sh -c 'echo \"$…"   2 hours ago         Up 2 hours                                                                                 edgeAgent
 d7313d09359f        registry:2                                   "/entrypoint.sh /etc…"    3 hours ago         Up 3 hours          0.0.0.0:5000->5000/tcp                                                 registry
 bertk@bertk-test-vm:~/repos/e2e-fx$

@@ -90,8 +90,8 @@ bertk@bertk-edge-ga-6:~/repos/iot-sdks-e2e-fx/scripts$ ./deploy-test-containers.
 Operating with device bertk-edge-ga-6_bertk_550 on on hub bertk-edge.azure-devices.net
 
 Deploying the following containers:
-    friend: bertkcontainers.azurecr.io/edge-e2e-node6
-        c: bertkcontainers.azurecr.io/edge-e2e-gcc
+    friend: <REDACTED>/default-friend-module
+         c: <REDACTED>/c-e2e-v3
 {
   "$edgeAgent": {
 <--snip-->
@@ -104,8 +104,8 @@ Deploying the following containers:
 ```
 bertk@bertk-edge-ga-6:~/repos/iot-sdks-e2e-fx/scripts$ iotedge list
 NAME             STATUS           DESCRIPTION      CONFIG
-cMod             running          Up 14 minutes    bertkcontainers.azurecr.io/edge-e2e-gcc
-friendMod        running          Up 2 days        bertkcontainers.azurecr.io/edge-e2e-node6
+cMod             running          Up 14 minutes    <REDACTED>/c-e2e-v3
+friendMod        running          Up 2 days        <REDACTED>/default-friend-module
 edgeHub          running          Up 2 days        mcr.microsoft.com/azureiotedge-hub:1.0
 edgeAgent        running          Up 2 days        mcr.microsoft.com/azureiotedge-agent:1.0
 ```
@@ -221,8 +221,8 @@ bertk@bertk-edge-ga-6:~/repos/iot-sdks-e2e-fx/scripts$ ./deploy-test-containers.
 Operating with device bertk-edge-ga-6_bertk_550 on on hub bertk-edge.azure-devices.net
 
 Deploying the following containers:
-    friend: bertkcontainers.azurecr.io/edge-e2e-node6
-      java: bertkcontainers.azurecr.io/edge-e2e-java8
+    friend: <REDACTED>/default-friend-module
+      java: <REDACTED>/java-e2e-v3
 {
 <--snip-->
 ```
