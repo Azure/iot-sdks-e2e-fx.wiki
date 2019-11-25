@@ -1,7 +1,7 @@
 # Running your first test
 
 ## Step 1: Deploy containers and create azure objects needed for tests
-Inside the `deploy-containers` directory on this repo, use the deploy.py script to deploy objects.
+Inside the `deploy-containers` directory on this repo, use the deploy.py script to deploy objects.  This creates docker containers with the code we're testing and it also creates Azure resources (e.g. IoTHub devices and modules) used by the tests.
 
 We're going to use the node.js SDK for this example, you can replace the word "node" in the image name to test with a different SDK.
 

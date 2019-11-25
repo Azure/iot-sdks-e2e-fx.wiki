@@ -71,7 +71,7 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 7f5236258e4a        registry:2          "/entrypoint.sh /etc…"   5 seconds ago       Up 3 seconds        0.0.0.0:5000->5000/tcp   registry
 ```
 
-## IoTEdge (currently Linus only in Horton)
+## IoTEdge (currently Linux only in Horton)
 To test against IoTEdge, you need IoTEdge installed.
 
 One route to install this is to run `scripts/setup/setup-iotedge.sh/`:
@@ -107,7 +107,7 @@ Successfully installed horton-helpers
 
 F:\repos\e2e-fx>
 ```
---This is only needed to debug the Python SDK.  It is not needed for debugging any other SDKs.___
+__This is only needed to debug the Python SDK.  It is not needed for debugging any other SDKs.___
 
 Step 3: If you are debugging the Python SDK, you need to install the Python glue.  To do this, run `pip install -e python_glue` in the
 `docker_images/pythonv2/wrapper` directory in this repo:
