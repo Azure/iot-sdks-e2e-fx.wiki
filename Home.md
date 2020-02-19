@@ -8,8 +8,11 @@
 # Setup and Configuration
 
 The first time you run this framework, you will want to follow these documents:
-1. [Prerequisites for running Horton (Linux and Windows)](/Azure/iot-sdks-e2e-fx/wiki/firstrun-prerequisites)
-2. [Running your first test](/Azure/iot-sdks-e2e-fx/wiki/firstrun-first-test)
+### Getting Started
+* [Installing Horton](/Azure/iot-sdks-e2e-fx/wiki/firstrun-install)
+* [Running Your First Test](/Azure/iot-sdks-e2e-fx/wiki/firstrun-first-test)
+* [Building Your First Docker Image](/Azure/iot-sdks-e2e-fx/wiki/firstrun-first-build)
+
 
 
 # What to Do if it Won't Do What You Want it to Do

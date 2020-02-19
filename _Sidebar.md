@@ -1,5 +1,10 @@
 # [Home](/Azure/iot-sdks-e2e-fx/wiki)
 
+### Getting Started
+* [Installing Horton](/Azure/iot-sdks-e2e-fx/wiki/firstrun-install)
+* [Running Your First Test](/Azure/iot-sdks-e2e-fx/wiki/firstrun-first-test)
+* [Building Your First Docker Image](/Azure/iot-sdks-e2e-fx/wiki/firstrun-first-build)
+
 ### CSharp
 
 * [Remote Debug Visual Studio](/Azure/iot-sdks-e2e-fx/wiki/csharp-remote-debug-visual-studio)
@@ -23,7 +28,6 @@
 
 * [Linux Test VM Setup](/Azure/iot-sdks-e2e-fx/wiki/usage-linux-test-vm-setup)
 * [Remote Debug Setup](/Azure/iot-sdks-e2e-fx/wiki/usage-remote-debug-setup)
-* [Running Your First Test Suite](/Azure/iot-sdks-e2e-fx/wiki/usage-running-your-first-test-suite)
 * [Troubleshooting](/Azure/iot-sdks-e2e-fx/wiki/usage-troubleshooting)
 * [Walkthroughs](/Azure/iot-sdks-e2e-fx/wiki/usage-walkthroughs)
 * [What's the Deal With](/Azure/iot-sdks-e2e-fx/wiki/usage-whats-the-deal-with)
