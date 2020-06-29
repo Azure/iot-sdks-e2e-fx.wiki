@@ -169,7 +169,7 @@ This says:
 * The test is set to run for 5 minutes.  
 * (The scenario name is meaningless (for now at least))
 
-To run this test, run `pytest --scenario=iothub_device-stress -s -x`
+To run this test, run `pytest --scenario=iothub_device-stress -k test_longhaul -s -x`
 
 As this runs, you should see reported properties update every 5 seconds, and you should see every telemetry message carrying the "progress" subset of this structure.  This structure is defined in `longhaul_config.py`
 
